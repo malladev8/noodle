@@ -75,6 +75,7 @@
     <ClInclude Include="Source\Core\NoodleTypes.h" />
     <ClInclude Include="Source\Core\Utilities.h" />
     <ClInclude Include="Source\EngineContext.h" />
+    <ClInclude Include="Source\Event\AnimationEvent.h" />
     <ClInclude Include="Source\Event\Event.h" />
     <ClInclude Include="Source\Event\EventManager.h" />
     <ClInclude Include="Source\Event\WindowResizeEvent.h" />

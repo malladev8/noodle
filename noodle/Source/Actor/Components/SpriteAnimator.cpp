@@ -4,6 +4,8 @@
 #include "Actor/Actor.h"
 #include "Actor/Components/AnimationStateMachine.h"
 #include "Actor/Components/Sprite.h"
+#include "Event/AnimationEvent.h"
+#include "NoodleEngine.h"
 #include "Resource/ResourceTypes.h"
 
 #include <fstream>
@@ -27,6 +29,8 @@ void SpriteAnimator::Update(float32 deltaSeconds)
 		m_FrameTime -= frameDuration;
 		AdvanceFrame(currentClip);
 	}
+
+	BroadcastAnimationEvents(currentClip);
 	
 	Sprite* sprite = m_Owner->GetComponent<Sprite>();
 	N_ASSERT(sprite != nullptr, "Actor is missing Sprite component.");
@@ -93,7 +97,7 @@ bool SpriteAnimator::Init(std::ifstream& bin, EngineContext& engineContext)
 		bin.read(reinterpret_cast<char*>(&numAnimEvents), sizeof(numAnimEvents));
 		for (uint32 eventIndex = 0; eventIndex < numAnimEvents; ++eventIndex)
 		{
-			AnimationEvent animEvent;
+			AnimationEventData animEvent;
 			animEvent.name = path::ReadFilePath(bin);
 			bin.read(reinterpret_cast<char*>(&animEvent.frame), sizeof(animEvent.frame));
 			clip.events.push_back(animEvent);
@@ -109,7 +113,7 @@ bool SpriteAnimator::Init(std::ifstream& bin, EngineContext& engineContext)
 
 void SpriteAnimator::AdvanceFrame(const SpriteAnimationClip& clip)
 {
-	if (m_CurrentFrameIndex + 1 < clip.endFrame)
+	if (m_CurrentFrameIndex < clip.endFrame)
 	{
 		++m_CurrentFrameIndex;
 	}
@@ -119,7 +123,7 @@ void SpriteAnimator::AdvanceFrame(const SpriteAnimationClip& clip)
 	}
 	else
 	{
-		m_CurrentFrameIndex = clip.endFrame - 1;
+		m_CurrentFrameIndex = clip.endFrame;
 		m_IsFinished = true;
 		OnClipFinished();
 	}
@@ -131,5 +135,17 @@ void SpriteAnimator::OnClipFinished() const
 	if (animStateMachine)
 	{
 		animStateMachine->OnClipFinished(m_CurrentClipKey);
+	}
+}
+
+void SpriteAnimator::BroadcastAnimationEvents(const SpriteAnimationClip& clip)
+{
+	for (const AnimationEventData& animEventData : clip.events)
+	{
+		if (animEventData.frame == m_CurrentFrameIndex - clip.startFrame)
+		{
+			AnimationEvent animEvent(animEventData.name, GetOwner());
+			Engine::Get().GetContext().eventManager.QueueEvent(animEvent);
+		}
 	}
 }

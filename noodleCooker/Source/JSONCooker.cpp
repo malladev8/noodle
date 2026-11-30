@@ -412,7 +412,7 @@ static bool sParseSpriteAnimatorComponent(const rapidjson::Value& component, Spr
 
             for (const rapidjson::Value& animationEvent : animationClip[eventsName].GetArray())
             {
-                AnimationEvent event;
+                AnimationEventData event;
 
                 const char* eventName = "Name";
                 if (animationEvent.HasMember(eventName))
@@ -1050,7 +1050,7 @@ static bool sConvertSceneJsonToBinary(const char* assetRoot, const char* cookedR
                             const uint32 numClipEvents = static_cast<uint32>(animClip.events.size());
                             out.write(reinterpret_cast<const char*>(&numClipEvents), sizeof(numClipEvents));
 
-                            for (const AnimationEvent& animEvent : animClip.events)
+                            for (const AnimationEventData& animEvent : animClip.events)
                             {
                                 path::WritePath(animEvent.name, out);
                                 out.write(reinterpret_cast<const char*>(&animEvent.frame), sizeof(animEvent.frame));
