@@ -19,7 +19,17 @@
 					"FPS": 12,
 					"StartFrame": 0,
 					"EndFrame": 4,
-					"Loop": false
+					"Loop": false,
+					"Events": [
+						{
+							"Name": "SpawnDamageCollider",
+							"Frame": 3
+						},
+						{
+							"Name": "DestroyDamageCollider",
+							"Frame": 4
+						}
+					]
 				},
 				{
 					"Name": "Idle",

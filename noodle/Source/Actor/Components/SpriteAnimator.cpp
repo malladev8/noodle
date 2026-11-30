@@ -89,6 +89,16 @@ bool SpriteAnimator::Init(std::ifstream& bin, EngineContext& engineContext)
 		bin.read(reinterpret_cast<char*>(&clip.endFrame), sizeof(clip.endFrame));
 		bin.read(reinterpret_cast<char*>(&clip.loop), sizeof(clip.loop));
 
+		uint32 numAnimEvents = 0;
+		bin.read(reinterpret_cast<char*>(&numAnimEvents), sizeof(numAnimEvents));
+		for (uint32 eventIndex = 0; eventIndex < numAnimEvents; ++eventIndex)
+		{
+			AnimationEvent animEvent;
+			animEvent.name = path::ReadFilePath(bin);
+			bin.read(reinterpret_cast<char*>(&animEvent.frame), sizeof(animEvent.frame));
+			clip.events.push_back(animEvent);
+		}
+
 		m_AnimationClipMap.insert({ clip.name, clip });
 	}
 	N_ASSERT(m_AnimationClipMap.contains(defaultClip), "Default Sprite Animation Clip is invalid.");

@@ -401,6 +401,35 @@ static bool sParseSpriteAnimatorComponent(const rapidjson::Value& component, Spr
         bool loop = animationClip[loopName].GetBool();
         animClipData.loop = loop;
 
+        const char* eventsName = "Events";
+        if (animationClip.HasMember(eventsName))
+        {
+            if (!animationClip[eventsName].IsArray())
+            {
+                printf("Error: AnimationClip Events is not an array.\n");
+                return false;
+            }
+
+            for (const rapidjson::Value& animationEvent : animationClip[eventsName].GetArray())
+            {
+                AnimationEvent event;
+
+                const char* eventName = "Name";
+                if (animationEvent.HasMember(eventName))
+                {
+                    event.name = animationEvent[eventName].GetString();
+                }
+
+                const char* eventFrame = "Frame";
+                if (animationEvent.HasMember(eventFrame))
+                {
+                    event.frame = animationEvent[eventFrame].GetUint();
+                }
+
+                animClipData.events.push_back(event);
+            }
+        }
+
         outData.animationClips.push_back(animClipData);
     }
     return true;
@@ -1017,6 +1046,15 @@ static bool sConvertSceneJsonToBinary(const char* assetRoot, const char* cookedR
                             out.write(reinterpret_cast<const char*>(&animClip.startFrame), sizeof(animClip.startFrame));
                             out.write(reinterpret_cast<const char*>(&animClip.endFrame), sizeof(animClip.endFrame));
                             out.write(reinterpret_cast<const char*>(&animClip.loop), sizeof(animClip.loop));
+
+                            const uint32 numClipEvents = static_cast<uint32>(animClip.events.size());
+                            out.write(reinterpret_cast<const char*>(&numClipEvents), sizeof(numClipEvents));
+
+                            for (const AnimationEvent& animEvent : animClip.events)
+                            {
+                                path::WritePath(animEvent.name, out);
+                                out.write(reinterpret_cast<const char*>(&animEvent.frame), sizeof(animEvent.frame));
+                            }
                         }
                         printf("Successfully serialized Component: %i.\n", (uint32)componentId);
                         break;

@@ -138,9 +138,16 @@ struct SpriteConstants
 	vec2 uvMax;
 };
 
+struct AnimationEvent
+{
+	std::string name = "";
+	uint32 frame = 0;
+};
+
 struct SpriteAnimationClip
 {
 	std::string name = "";
+	std::vector<AnimationEvent> events;
 	uint32 fps = 0;
 	uint32 startFrame = 0;
 	uint32 endFrame = 0;
