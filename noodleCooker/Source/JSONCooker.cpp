@@ -550,6 +550,13 @@ static bool sParseColliderComponent(const rapidjson::Value& component, ColliderS
     {
         outData.radius = component[radiusName].GetFloat();
     }
+
+    const char* blockingName = "Blocking";
+    if (component.HasMember(blockingName))
+    {
+        outData.blocking = component[blockingName].GetBool();
+    }
+
     return true;
 }
 

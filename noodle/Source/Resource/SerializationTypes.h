@@ -55,6 +55,7 @@ struct ColliderSerializationData : public ComponentSerializationData
 	float32 radius = 1.0f;
 	eColliderType colliderType = eColliderType::AABB;
 	eColliderMobility colliderMobility = eColliderMobility::STATIC;
+	bool blocking = false;
 };
 
 struct PhysicsSerializationData : public ComponentSerializationData

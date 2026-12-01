@@ -137,9 +137,9 @@ void PhysicsSystem2D::DetectDynamicDynamicOverlaps()
 
 float32 PhysicsSystem2D::ResolveAxis(const ColliderData& dynamicCollider, float32 displacement, uint32 axis) const
 {
-    if (displacement == 0.0f)
+    if (displacement == 0.0f || !dynamicCollider.blocking)
     {
-        return 0.0f;
+        return displacement;
     }
 
     float32 resolvedDisplacement = displacement;
@@ -148,7 +148,7 @@ float32 PhysicsSystem2D::ResolveAxis(const ColliderData& dynamicCollider, float3
 
     for (const ColliderData& staticCollider : m_Colliders[STATIC_COLLIDER_INDEX])
     {
-        if (!sCheckAABBCollisionOnOtherAxes(bounds, staticCollider.worldAABB, axis))
+        if (!staticCollider.blocking || !sCheckAABBCollisionOnOtherAxes(bounds, staticCollider.worldAABB, axis))
         {
             continue;
         }

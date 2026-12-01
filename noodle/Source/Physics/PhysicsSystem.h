@@ -33,7 +33,7 @@ class PhysicsSystem
 {
 public:
     virtual ~PhysicsSystem() {}
-    ColliderHandle RegisterCollider(class Actor* owner, const vec3& offset, const vec3& halfExtents, float32 radius, eColliderType type, eColliderMobility mobility);
+    ColliderHandle RegisterCollider(class Actor* owner, const vec3& offset, const vec3& halfExtents, float32 radius, eColliderType type, eColliderMobility mobility, bool blocking);
     void UnregisterCollider(ColliderHandle handle);
     ColliderData* GetCollider(ColliderHandle handle);
     const ColliderData* GetCollider(ColliderHandle handle) const;

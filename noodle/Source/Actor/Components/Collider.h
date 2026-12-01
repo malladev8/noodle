@@ -19,6 +19,8 @@ public:
 	AABB GetWorldAABB() const;
 	ColliderHandle GetColliderHandle() const { return m_Handle; }
 
+	bool IsBlocking() const { return m_Blocking; }
+
 	void RegisterWithPhysics(PhysicsSystem& physics);
 	void UnregisterFromPhysics(PhysicsSystem& physics);
 
@@ -32,6 +34,8 @@ private:
 
 	ColliderHandle m_Handle;
 	PhysicsSystem* m_PhysicsSystem = nullptr;
+
+	bool m_Blocking = false;
 
 	virtual bool Init(std::ifstream& bin, EngineContext& engineContext) override;
 };

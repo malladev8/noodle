@@ -19,6 +19,7 @@ struct ColliderData
     uint32 handleSlot = UINT32_MAX;
     eColliderType type = eColliderType::AABB;
     eColliderMobility mobility = eColliderMobility::STATIC;
+    bool blocking = false;
 
     AABB worldAABB = {};
 };

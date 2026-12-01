@@ -6,7 +6,7 @@
 #include "Rendering/IRenderer.h"
 #include "Rendering/RenderCommands.h"
 
-ColliderHandle PhysicsSystem::RegisterCollider(Actor* owner, const vec3& offset, const vec3& halfExtents, float32 radius, eColliderType type, eColliderMobility mobility)
+ColliderHandle PhysicsSystem::RegisterCollider(Actor* owner, const vec3& offset, const vec3& halfExtents, float32 radius, eColliderType type, eColliderMobility mobility, bool blocking)
 {
     uint32 slotIndex;
 
@@ -29,6 +29,7 @@ ColliderHandle PhysicsSystem::RegisterCollider(Actor* owner, const vec3& offset,
     data.type = type;
     data.mobility = mobility;
     data.handleSlot = slotIndex;
+    data.blocking = blocking;
 
     if (mobility == eColliderMobility::STATIC)
     {
